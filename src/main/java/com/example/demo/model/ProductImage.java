@@ -17,6 +17,10 @@ import javax.persistence.Table;
 @Entity
 @Table(name = "product_images")
 public class ProductImage {
+	
+	public ProductImage() {
+	}
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

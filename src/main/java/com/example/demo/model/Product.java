@@ -43,7 +43,7 @@ public class Product {
     // ================= 關聯設定 =================
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id", nullable = false)
+    @JoinColumn(name = "category_id", nullable = true)
     private Category category; // 一個商品屬於一個分類
 
     @OneToOne(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true,fetch = FetchType.EAGER)
@@ -75,8 +75,12 @@ public class Product {
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
-
-	public Long getId() {
+    
+    public Product() {
+        this.images = new ProductImage();
+    }
+    
+    public Long getId() {
 		return id;
 	}
 
@@ -124,14 +128,19 @@ public class Product {
 		this.category = category;
 	}
 
-	
-
 	public ProductImage getImages() {
-		return images;
-	}
+		if (images == null) {
+            images = new ProductImage();
+            images.setProduct(this); // 維持雙向關聯
+        }
+        return images;
+        }
 
 	public void setImages(ProductImage images) {
 		this.images = images;
+        if (images != null) {
+            images.setProduct(this);
+        }
 	}
 
 	public List<CartItem> getCartItems() {

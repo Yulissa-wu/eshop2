@@ -1,6 +1,8 @@
 package com.example.demo.service.impl;
 
 import com.example.demo.dao.CartDAO;
+import java.util.Iterator;
+
 import com.example.demo.dao.CartItemDAO;
 import com.example.demo.dao.ProductDAO;
 import com.example.demo.model.Cart;
@@ -247,13 +249,13 @@ public class CartServiceImpl implements CartService {
         }
     }
 
-    @Override
-    public void clearCart(Customer customer) {
-        Cart cart = getOrCreateCart(customer);
-        for (CartItem item : cart.getItems()) {
-            cartItemService.deleteCartItem(item.getId());
-        }
-    }
+//    @Override
+//    public void clearCart(Customer customer) {
+//        Cart cart = getOrCreateCart(customer);
+//        for (CartItem item : cart.getItems()) {
+//            cartItemService.deleteCartItem(item.getId());
+//        }
+//    }
 
     @Override
     public List<CartItem> getCartItems(Customer customer) {
@@ -267,18 +269,24 @@ public class CartServiceImpl implements CartService {
 		return null;
 	}
 
-	@Override
-	public void clearCart(Cart cart) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void clearCart(Customer customer) {
+        if (customer == null) return;
+        
+        // 取得購物車
+        Cart cart = cartRepository.findByCustomerId(customer.getId());
+        
+        if (cart != null && cart.getItems() != null) {
+            // 清空所有商品
+            cart.getItems().clear();
+            
+            // 更新資料庫
+            cartRepository.update(cart);
+        }
+    }
 
-	@Override
-	public void clearCart() {
-		// TODO Auto-generated method stub
-		
-	}
 }
+
 
    
 

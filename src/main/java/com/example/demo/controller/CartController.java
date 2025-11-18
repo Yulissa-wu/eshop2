@@ -108,8 +108,10 @@ public class CartController {
         if (user == null) return "redirect:/auth/login";
 
         Customer customer = customerService.findByUser(user);
-        if (customer != null) cartService.clearCart(customer);
+        if (customer != null) {
+            cartService.clearCart(customer);  // ✅ 呼叫 service 清空購物車
+        }
 
         return "redirect:/cart/view";
-    }
+}
 }

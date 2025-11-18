@@ -38,6 +38,12 @@ public class LoginController {
 
         User user = loginService.login(email, password); // 這裡 login 回傳 User 物件
         if (user != null) {
+            session.setAttribute("currentUser", user);
+
+            // 判斷角色，如果是 ADMIN，跳到管理頁面
+            if ("ADMIN".equals(user.getRole())) {
+                return "redirect:/admin/dashboard";
+            }
             // 紀錄 session
             session.setAttribute("currentUser", user);
             return "redirect:/products/home"; // 登入成功跳轉

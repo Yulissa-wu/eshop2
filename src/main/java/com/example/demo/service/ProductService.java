@@ -3,6 +3,10 @@ package com.example.demo.service;
 import com.example.demo.model.Product;
 import java.util.List;
 
+import javax.servlet.http.HttpSession;
+
+import org.springframework.ui.Model;
+
 public interface ProductService {
     
     List<Product> getAllProduct();
@@ -15,4 +19,5 @@ public interface ProductService {
     
     void deleteProduct(Long id);
 
+	
 }

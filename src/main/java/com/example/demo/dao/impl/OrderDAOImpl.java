@@ -10,6 +10,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.dao.OrderDAO;
+import com.example.demo.model.Cart;
 import com.example.demo.model.Order;
 
 @Repository
@@ -61,4 +62,28 @@ public class OrderDAOImpl implements OrderDAO {
         query.setParameter("customerId", customerId);
         return query.list();
     }
-}
+    @Override
+    public Order findLatestCartByCustomerId(Long customerId) {
+        // 如果沒有傳 customerId，直接回傳 null
+        if (customerId == null) {
+            return null;
+        }
+
+        // HQL 查詢訂單，依 id 或 createdAt 排序，取最新的一筆
+        String hql = "FROM Order o WHERE o.customer.id = :customerId ORDER BY o.id DESC"; 
+        // 如果你有 createdAt 欄位，也可以用 ORDER BY o.createdAt DESC
+
+        List<Order> orders = getSession().createQuery(hql, Order.class)
+                .setParameter("customerId", customerId)
+                .setMaxResults(1) // 只取第一筆（最新的）
+                .list();
+
+        // 如果有資料，回傳第一筆；否則回傳 null
+        return orders.isEmpty() ? null : orders.get(0);
+    }
+
+    	
+    }
+    	
+ 
+

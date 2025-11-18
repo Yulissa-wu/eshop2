@@ -20,7 +20,7 @@ public class User {
     private String passwordHash;
 
     @Column(length = 50)
-    private String role; // e.g., ADMIN, MANAGER
+    private String role = "USER"; // e.g., ADMIN, MANAGER
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

@@ -48,7 +48,15 @@
 					</ul>
 					<li class="nav-item"><a class="nav-link" href="../cart/view">🛒
 							購物車</a></li>
+					<li class="nav-item"><a class="nav-link"
+						href="../order/orderlist">訂單一覽</a></li>
+					<li class="nav-item"
+						th:if="${currentUser != null and currentUser.getRole() == 'ADMIN'}">
+						<a class="nav-link" th:href="@{/admin/dashboard}">後台儀表板</a>
 				</ul>
+				<!-- 只有 ADMIN 使用者看到後台儀表板 -->
+
+				</li>
 			</div>
 		</div>
 	</nav>
@@ -88,6 +96,23 @@
 			</div>
 		</div>
 	</div>
+	<nav aria-label="Page navigation example">
+		<ul class="pagination justify-content-center">
+			<li class="page-item"
+				th:classappend="${currentPage == 1} ? 'disabled'"><a
+				class="page-link"
+				th:href="@{/products/home(page=${currentPage - 1})}">上一頁</a></li>
+			<li class="page-item"
+				th:each="i : ${#numbers.sequence(1, totalPages)}"
+				th:classappend="${i == currentPage} ? 'active'"><a
+				class="page-link" th:href="@{/products/home(page=${i})}"
+				th:text="${i}">1</a></li>
+			<li class="page-item"
+				th:classappend="${currentPage == totalPages} ? 'disabled'"><a
+				class="page-link"
+				th:href="@{/products/home(page=${currentPage + 1})}">下一頁</a></li>
+		</ul>
+	</nav>
 
 	<!-- ==================== 頁腳 ==================== -->
 	<footer class="bg-dark text-white text-center py-3 mt-4">

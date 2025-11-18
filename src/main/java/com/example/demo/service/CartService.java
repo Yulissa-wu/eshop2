@@ -50,11 +50,8 @@ public interface CartService {
 
 	Cart getCartWithProducts(User user);
 
-	void clearCart(Cart cart);
 
-	void clearCart();
 
 	void clearCart(Customer customer);
-	
 
 }

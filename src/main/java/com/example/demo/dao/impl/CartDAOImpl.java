@@ -81,7 +81,12 @@ public class CartDAOImpl implements CartDAO {
     	return cart;
     	
     }
-
+    @Override
+    public void update(Cart cart) {
+        getCurrentSession().update(cart);
+        
+        // 或 entityManager.merge(cart)
+    }
 }  
 
 

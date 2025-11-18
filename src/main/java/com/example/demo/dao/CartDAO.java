@@ -23,7 +23,7 @@ public interface CartDAO {
 
 	Cart findByCustomerId(Long id);
     
-
+	void update(Cart cart);
 }
 
 
